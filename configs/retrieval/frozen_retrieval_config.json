@@ -1,0 +1,9 @@
+{
+  "version": "retrieval-v2-frozen",
+  "based_on": "retrieval-v1 selection; formal outputs remain unchanged",
+  "candidate_builder": "quarantine_line_candidates_with_title_context",
+  "query_mode": "question",
+  "bm25": {"implementation": "local deterministic BM25Okapi-style", "tokenization": "lowercase regex word tokens", "remove_stopwords": false, "k1": 0.8, "b": 0.75, "top_k_for_reranker": 10, "tie_break": "stable original candidate order"},
+  "reranker": {"type": "huggingface_cross_encoder", "model": "cross-encoder/ms-marco-MiniLM-L-6-v2", "revision": "UNPINNED_MUST_FREEZE_BEFORE_LIVE", "top_n": 3, "batch_size": 16},
+  "gold_usage": "evaluation_only"
+}

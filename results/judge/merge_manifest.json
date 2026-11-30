@@ -1,0 +1,14 @@
+{
+  "judge_model_id": "spark-x2.5-4b",
+  "rubric_version": "v1.1",
+  "expected_inputs": 400,
+  "valid_unique_records": 400,
+  "pending_records": 0,
+  "selection_policy": "last valid record for each run_id and sample_id",
+  "valid_statuses": [
+    "completed",
+    "not_applicable",
+    "partial_unknown"
+  ],
+  "abstention_verdict_policy": "derived from output_type and the dataset answerable label"
+}

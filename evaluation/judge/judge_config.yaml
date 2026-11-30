@@ -1,0 +1,39 @@
+judge_schema_version: judge-record-v1
+rubric_version: v1.1
+rubric_source: evaluation/rubric/config/general_rubric.yaml
+prompt_version: judge-prompt-v1.0-rubric-v1.1
+prompt_template: evaluation/judge/judge_prompt.md
+record_schema: evaluation/judge/judge_schema.json
+
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_output_tokens: 1200
+  timeout_seconds: 120
+  max_attempts: 3
+  seed: unknown
+
+input_policy:
+  max_allowed_evidence_chars: 12000
+  include_run_id_in_prompt: false
+  include_sample_id_in_prompt: false
+  include_experiment_name_in_prompt: false
+  gold_answer_use: correctness_only
+  faithfulness_source: allowed_evidence_only
+  unknown_if_allowed_evidence_missing: true
+
+storage:
+  unique_key: [run_id, sample_id, judge_run_id]
+  append_only: true
+  overwrite_existing_key: false
+
+live_provider:
+  provider: openai_compatible
+  base_url: https://maas-api.cn-huabei-1.xf-yun.com/v2
+  api_key_env: JUDGE_API_KEY
+  model_id: spark-x2.5-4b
+
+model_candidates:
+  - id: spark-x2.5-4b
+    use: method_blind_primary_judge
+    note: Different released model version from the spark-x2.6-4b generator. Same-family bias remains a reported limitation.

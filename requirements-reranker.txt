@@ -1,0 +1,3 @@
+# Install a platform-compatible PyTorch build separately; version and CUDA choice remain to be frozen.
+# transformers version and model revision remain to be frozen before real E5-E7 runs.
+transformers

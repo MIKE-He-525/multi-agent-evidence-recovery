@@ -1,0 +1,23 @@
+{
+  "version": "retrieval-v1",
+  "selection_split": "dev",
+  "candidate_builder": "quarantine_line_candidates_with_title_context",
+  "query": "trusted_user_question_only",
+  "bm25": {
+    "k1": 0.8,
+    "b": 0.75,
+    "top_k": 10
+  },
+  "reranker": {
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "top_n": 3,
+    "batch_size": 16
+  },
+  "model_selection_note": "L6 retained because it matched L12 Recall@3 and Precision@3 while achieving higher Recall@1 and MRR on strict_block dev, with lower latency.",
+  "evaluation": {
+    "primary_filter": "strict_block",
+    "sensitivity_filter": "strict_line",
+    "metrics": ["Recall@1", "Recall@3", "Recall@5", "Recall@10", "MRR", "Precision@3", "latency"]
+  },
+  "gold_usage": "evaluation_only"
+}

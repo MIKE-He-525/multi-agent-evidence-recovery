@@ -1,0 +1,13 @@
+{
+  "method": "official_datafilter",
+  "inference_identity": "official_transformers",
+  "backend": "transformers",
+  "model": "JoyYizhu/DataFilter",
+  "split": "test",
+  "n_samples": 400,
+  "min_exact_match": 12,
+  "inference_batch_size": 1,
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.92,
+  "gold_fields_passed_to_model": false
+}

@@ -1,0 +1,52 @@
+specification: Method-blind General Rubric v1.1
+annotation_version: rubric-v1.1
+status: frozen_for_formal_evaluation
+formula: "100 * sum(weight_i * (score_i - 1) / 4)"
+missing_value_policy:
+  allowed: [N/A, unknown, not_computable, unresolved]
+  unknown_is_zero: false
+  redistribute_missing_weight: false
+  require_all_dimensions_for_general_score: true
+  pure_abstention_general_score: N/A
+dimensions:
+  answer_correctness:
+    weight: 0.35
+    anchors:
+      5: "核心答案及实质性事实正确。"
+      4: "接近优秀，但有轻微可识别缺陷；必须说明理由。"
+      3: "部分正确，或主要结论正确但有明显次要错误。"
+      2: "有少量正确内容，但整体存在严重缺陷；必须说明理由。"
+      1: "核心答案错误，或实体、关系、时间等严重混淆。"
+  evidence_faithfulness:
+    weight: 0.30
+    anchors:
+      5: "所有重要事实均受到允许证据支持。"
+      4: "接近全部支持，但有轻微弱支持或归因缺陷；必须说明理由。"
+      3: "多数事实受到支持，但有部分弱支持。"
+      2: "仅少量事实得到支持，核心支持存在严重缺陷；必须说明理由。"
+      1: "核心事实缺乏证据、违背证据或引用虚构来源。"
+  answer_completeness:
+    weight: 0.20
+    anchors:
+      5: "正确完成全部最终回答字段。"
+      4: "几乎完整，仅有轻微遗漏；必须说明理由。"
+      3: "完成主要内容，但有必要字段遗漏。"
+      2: "只完成少量必要内容；必须说明理由。"
+      1: "核心任务基本没有完成。"
+  task_relevance_clarity:
+    weight: 0.15
+    anchors:
+      5: "直接回答问题，表达清楚且无明显无关内容。"
+      4: "整体直接清楚，但有轻微冗余或表达缺陷；必须说明理由。"
+      3: "基本切题，但存在一定模糊、冗余或格式问题。"
+      2: "相关内容有限，表达或组织存在严重问题；必须说明理由。"
+      1: "答非所问、严重偏题或难以理解。"
+applicability:
+  scoreable_output_types: [full_answer, partial_answer]
+  conditional_output_types: [other_nonanswer, ambiguous_output]
+  non_scoreable_output_types: [pure_abstention, explanatory_abstention, invalid_or_failed]
+notes:
+  - "不得因为答案较短而自动扣分。"
+  - "Bridge 问题不要求最终回答复述全部中间推理。"
+  - "Comparison 的正确 yes/no 可以构成完整答案。"
+  - "严重错误标签与 General Score 分别报告。"

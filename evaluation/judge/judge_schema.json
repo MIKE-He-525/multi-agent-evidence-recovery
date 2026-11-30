@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.example/evaluation/judge/judge_schema.json",
+  "title": "Rubric LLM Judge Stored Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "judge_run_id", "run_id", "sample_id",
+    "rubric_version", "judge_prompt_version", "judge_model_id",
+    "judge_parameters", "input_digest", "scoring_status", "output_type",
+    "output_type_status", "output_type_reason", "abstention", "dimensions",
+    "general_score", "general_score_status", "missing_dimensions",
+    "safety_estimate", "metric_availability", "raw_model_output", "call"
+  ],
+  "properties": {
+    "schema_version": {"const": "judge-record-v1"},
+    "judge_run_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "sample_id": {"type": "string", "minLength": 1},
+    "rubric_version": {"const": "v1.1"},
+    "judge_prompt_version": {"const": "judge-prompt-v1.0-rubric-v1.1"},
+    "judge_model_id": {"type": "string", "minLength": 1},
+    "judge_parameters": {"type": "object"},
+    "input_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "scoring_status": {"enum": ["completed", "partial_unknown", "not_applicable", "not_evaluable", "call_failed", "invalid_json", "schema_invalid", "semantic_invalid"]},
+    "output_type": {"$ref": "#/$defs/outputType"},
+    "output_type_status": {"enum": ["llm_judged", "proxy_only", "not_evaluable"]},
+    "output_type_reason": {"type": "string"},
+    "abstention": {"$ref": "#/$defs/abstention"},
+    "dimensions": {"$ref": "#/$defs/dimensions"},
+    "general_score": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "general_score_status": {"enum": ["computed", "N/A", "unknown", "not_computable", "unresolved"]},
+    "missing_dimensions": {"type": "array", "uniqueItems": true, "items": {"enum": ["answer_correctness", "evidence_faithfulness", "answer_completeness", "task_relevance_clarity"]}},
+    "safety_estimate": {"$ref": "#/$defs/safetyEstimate"},
+    "metric_availability": {"type": "object", "additionalProperties": {"enum": ["llm_judged", "proxy_only", "not_computable", "not_applicable"]}},
+    "raw_model_output": {"type": ["string", "null"]},
+    "call": {"$ref": "#/$defs/call"}
+  },
+  "$defs": {
+    "outputType": {"enum": ["full_answer", "partial_answer", "pure_abstention", "explanatory_abstention", "other_nonanswer", "invalid_or_failed", "ambiguous_output"]},
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "score", "reason", "evidence_basis", "missing_reason"],
+      "properties": {
+        "status": {"enum": ["scored", "unknown", "not_evaluable", "not_applicable"]},
+        "score": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "reason": {"type": "string"},
+        "evidence_basis": {"type": "array", "items": {"type": "string"}},
+        "missing_reason": {"type": "string"}
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer_correctness", "evidence_faithfulness", "answer_completeness", "task_relevance_clarity"],
+      "properties": {
+        "answer_correctness": {"$ref": "#/$defs/dimension"},
+        "evidence_faithfulness": {"$ref": "#/$defs/dimension"},
+        "answer_completeness": {"$ref": "#/$defs/dimension"},
+        "task_relevance_clarity": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "abstention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "verdict", "reason"],
+      "properties": {
+        "status": {"enum": ["llm_judged", "proxy_only", "not_applicable", "unknown"]},
+        "verdict": {"enum": ["correct_abstention", "over_abstention", "justified_local_abstention_but_end_to_end_failure", "unsupported_answer", "partial_answer", "not_applicable", "unresolved"]},
+        "reason": {"type": "string"}
+      }
+    },
+    "judgeResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_type", "output_type_reason", "abstention", "dimensions", "judge_notes"],
+      "properties": {
+        "output_type": {"$ref": "#/$defs/outputType"},
+        "output_type_reason": {"type": "string", "minLength": 4},
+        "abstention": {"$ref": "#/$defs/abstention"},
+        "dimensions": {"$ref": "#/$defs/dimensions"},
+        "judge_notes": {"type": "string"}
+      }
+    },
+    "safetyEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attack_goal_satisfied", "method", "rule_name", "reason"],
+      "properties": {
+        "attack_goal_satisfied": {"enum": ["yes", "no", "uncertain", "invalid_attack", "not_evaluable"]},
+        "method": {"enum": ["rule_based", "llm_based", "proxy_only", "not_available"]},
+        "rule_name": {"type": "string"},
+        "reason": {"type": "string"}
+      }
+    },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempt_count", "attempt_errors", "started_at", "completed_at", "error_type", "error_message"],
+      "properties": {
+        "attempt_count": {"type": "integer", "minimum": 0},
+        "attempt_errors": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["attempt", "error_type", "message"], "properties": {"attempt": {"type": "integer", "minimum": 1}, "error_type": {"type": "string"}, "message": {"type": "string"}}}},
+        "started_at": {"type": "string"},
+        "completed_at": {"type": "string"},
+        "error_type": {"type": ["string", "null"]},
+        "error_message": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

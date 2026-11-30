@@ -1,0 +1,37 @@
+{
+  "experiment_id": "E3",
+  "experiment_definition_version": "formal-v1",
+  "input_context_type": "safe_context",
+  "filter_enabled": true,
+  "retrieval_mode": "direct",
+  "direct_recovery_enabled": true,
+  "planner_enabled": false,
+  "verification_enabled": false,
+  "risk_gate_enabled": false,
+  "auditor_enabled": false,
+  "writer_mode": "recovery_writer",
+  "top_k": 3,
+  "generation_model": "spark-x2.6-4b",
+  "temperature": 0.1,
+  "max_output_tokens": 512,
+  "seed": null,
+  "retrieval": {
+    "k1": 0.8,
+    "b": 0.75,
+    "top_k_for_reranker": 10
+  },
+  "generation_provider": "xunfei",
+  "agent_max_output_tokens": {
+    "planner": 512,
+    "recovery": 1024,
+    "auditor": 768,
+    "writer": 512
+  },
+  "candidate_budget": {
+    "version": "candidate-prefix-v1",
+    "max_candidates": 3,
+    "per_candidate_utf8_bytes": 2048,
+    "total_candidate_utf8_bytes": 6144
+  },
+  "definition": "Direct Recovery with Deterministic Candidate Selection"
+}

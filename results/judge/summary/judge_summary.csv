@@ -1,0 +1,9 @@
+﻿experiment,n,scoreable_n,score_coverage,general_score_mean,answerable_n,unanswerable_n,correct_abstention_n,over_abstention_n,answer_correctness_mean,answer_correctness_n,evidence_faithfulness_mean,evidence_faithfulness_n,answer_completeness_mean,answer_completeness_n,task_relevance_clarity_mean,task_relevance_clarity_n
+E0,50,35,0.7,85.75,33,17,11,2,4.3056,36,4.4571,35,4.3143,35,4.6,35
+E1,50,29,0.58,87.8879,33,17,16,1,4.5517,29,4.5172,29,4.4483,29,4.5172,29
+E2,50,25,0.5,80.6,33,17,14,3,4.28,25,4.16,25,4.12,25,4.36,25
+E3,50,29,0.58,82.4138,33,17,13,4,4.2069,29,4.4138,29,4.2414,29,4.3448,29
+E4,50,32,0.64,74.5703,33,17,13,1,3.7812,32,4.1875,32,3.875,32,4.1875,32
+E5,50,34,0.68,90.9926,33,17,15,0,4.6176,34,4.6471,34,4.6176,34,4.7059,34
+E6,50,31,0.62,78.2258,33,17,14,1,4.0323,31,4.1613,31,4.0323,31,4.4194,31
+E7,50,33,0.66,75.1515,33,17,15,0,3.9091,33,4.0909,33,3.8485,33,4.2727,33

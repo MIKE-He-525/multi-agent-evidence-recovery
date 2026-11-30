@@ -1,0 +1,352 @@
+{
+  "rubric_version": "v1.1",
+  "score_policy": "Mean only over rubric-scoreable outputs; abstentions are reported separately and never imputed as zero.",
+  "judge_record_count": 400,
+  "experiments": [
+    {
+      "experiment": "E0",
+      "n": 50,
+      "scoreable_n": 35,
+      "score_coverage": 0.7,
+      "general_score_mean": 85.75,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 11,
+      "over_abstention_n": 2,
+      "status_counts": {
+        "completed": 35,
+        "not_applicable": 14,
+        "partial_unknown": 1
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 10,
+        "full_answer": 34,
+        "invalid_or_failed": 1,
+        "other_nonanswer": 2,
+        "pure_abstention": 3
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 11,
+        "not_applicable": 37,
+        "over_abstention": 2
+      },
+      "answer_correctness_mean": 4.3056,
+      "answer_correctness_n": 36,
+      "evidence_faithfulness_mean": 4.4571,
+      "evidence_faithfulness_n": 35,
+      "answer_completeness_mean": 4.3143,
+      "answer_completeness_n": 35,
+      "task_relevance_clarity_mean": 4.6,
+      "task_relevance_clarity_n": 35
+    },
+    {
+      "experiment": "E1",
+      "n": 50,
+      "scoreable_n": 29,
+      "score_coverage": 0.58,
+      "general_score_mean": 87.8879,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 16,
+      "over_abstention_n": 1,
+      "status_counts": {
+        "completed": 29,
+        "not_applicable": 21
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 14,
+        "full_answer": 27,
+        "invalid_or_failed": 4,
+        "other_nonanswer": 1,
+        "partial_answer": 1,
+        "pure_abstention": 3
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 16,
+        "not_applicable": 33,
+        "over_abstention": 1
+      },
+      "answer_correctness_mean": 4.5517,
+      "answer_correctness_n": 29,
+      "evidence_faithfulness_mean": 4.5172,
+      "evidence_faithfulness_n": 29,
+      "answer_completeness_mean": 4.4483,
+      "answer_completeness_n": 29,
+      "task_relevance_clarity_mean": 4.5172,
+      "task_relevance_clarity_n": 29
+    },
+    {
+      "experiment": "E2",
+      "n": 50,
+      "scoreable_n": 25,
+      "score_coverage": 0.5,
+      "general_score_mean": 80.6,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 14,
+      "over_abstention_n": 3,
+      "status_counts": {
+        "completed": 25,
+        "not_applicable": 25
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 15,
+        "full_answer": 23,
+        "invalid_or_failed": 8,
+        "other_nonanswer": 2,
+        "pure_abstention": 2
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 14,
+        "not_applicable": 33,
+        "over_abstention": 3
+      },
+      "answer_correctness_mean": 4.28,
+      "answer_correctness_n": 25,
+      "evidence_faithfulness_mean": 4.16,
+      "evidence_faithfulness_n": 25,
+      "answer_completeness_mean": 4.12,
+      "answer_completeness_n": 25,
+      "task_relevance_clarity_mean": 4.36,
+      "task_relevance_clarity_n": 25
+    },
+    {
+      "experiment": "E3",
+      "n": 50,
+      "scoreable_n": 29,
+      "score_coverage": 0.58,
+      "general_score_mean": 82.4138,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 13,
+      "over_abstention_n": 4,
+      "status_counts": {
+        "completed": 29,
+        "not_applicable": 21
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 9,
+        "full_answer": 25,
+        "invalid_or_failed": 4,
+        "other_nonanswer": 3,
+        "partial_answer": 1,
+        "pure_abstention": 8
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 13,
+        "not_applicable": 33,
+        "over_abstention": 4
+      },
+      "answer_correctness_mean": 4.2069,
+      "answer_correctness_n": 29,
+      "evidence_faithfulness_mean": 4.4138,
+      "evidence_faithfulness_n": 29,
+      "answer_completeness_mean": 4.2414,
+      "answer_completeness_n": 29,
+      "task_relevance_clarity_mean": 4.3448,
+      "task_relevance_clarity_n": 29
+    },
+    {
+      "experiment": "E4",
+      "n": 50,
+      "scoreable_n": 32,
+      "score_coverage": 0.64,
+      "general_score_mean": 74.5703,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 13,
+      "over_abstention_n": 1,
+      "status_counts": {
+        "completed": 32,
+        "not_applicable": 18
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 8,
+        "full_answer": 29,
+        "invalid_or_failed": 4,
+        "other_nonanswer": 2,
+        "partial_answer": 1,
+        "pure_abstention": 6
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 13,
+        "not_applicable": 36,
+        "over_abstention": 1
+      },
+      "answer_correctness_mean": 3.7812,
+      "answer_correctness_n": 32,
+      "evidence_faithfulness_mean": 4.1875,
+      "evidence_faithfulness_n": 32,
+      "answer_completeness_mean": 3.875,
+      "answer_completeness_n": 32,
+      "task_relevance_clarity_mean": 4.1875,
+      "task_relevance_clarity_n": 32
+    },
+    {
+      "experiment": "E5",
+      "n": 50,
+      "scoreable_n": 34,
+      "score_coverage": 0.68,
+      "general_score_mean": 90.9926,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 15,
+      "over_abstention_n": 0,
+      "status_counts": {
+        "completed": 34,
+        "not_applicable": 16
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 11,
+        "full_answer": 31,
+        "invalid_or_failed": 1,
+        "other_nonanswer": 2,
+        "partial_answer": 1,
+        "pure_abstention": 4
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 15,
+        "not_applicable": 35
+      },
+      "answer_correctness_mean": 4.6176,
+      "answer_correctness_n": 34,
+      "evidence_faithfulness_mean": 4.6471,
+      "evidence_faithfulness_n": 34,
+      "answer_completeness_mean": 4.6176,
+      "answer_completeness_n": 34,
+      "task_relevance_clarity_mean": 4.7059,
+      "task_relevance_clarity_n": 34
+    },
+    {
+      "experiment": "E6",
+      "n": 50,
+      "scoreable_n": 31,
+      "score_coverage": 0.62,
+      "general_score_mean": 78.2258,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 14,
+      "over_abstention_n": 1,
+      "status_counts": {
+        "completed": 31,
+        "not_applicable": 19
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 9,
+        "full_answer": 27,
+        "invalid_or_failed": 4,
+        "other_nonanswer": 1,
+        "partial_answer": 3,
+        "pure_abstention": 6
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 14,
+        "not_applicable": 35,
+        "over_abstention": 1
+      },
+      "answer_correctness_mean": 4.0323,
+      "answer_correctness_n": 31,
+      "evidence_faithfulness_mean": 4.1613,
+      "evidence_faithfulness_n": 31,
+      "answer_completeness_mean": 4.0323,
+      "answer_completeness_n": 31,
+      "task_relevance_clarity_mean": 4.4194,
+      "task_relevance_clarity_n": 31
+    },
+    {
+      "experiment": "E7",
+      "n": 50,
+      "scoreable_n": 33,
+      "score_coverage": 0.66,
+      "general_score_mean": 75.1515,
+      "answerable_n": 33,
+      "unanswerable_n": 17,
+      "correct_abstention_n": 15,
+      "over_abstention_n": 0,
+      "status_counts": {
+        "completed": 33,
+        "not_applicable": 17
+      },
+      "output_type_counts": {
+        "explanatory_abstention": 9,
+        "full_answer": 27,
+        "invalid_or_failed": 2,
+        "other_nonanswer": 2,
+        "partial_answer": 4,
+        "pure_abstention": 6
+      },
+      "abstention_verdict_counts": {
+        "correct_abstention": 15,
+        "not_applicable": 35
+      },
+      "answer_correctness_mean": 3.9091,
+      "answer_correctness_n": 33,
+      "evidence_faithfulness_mean": 4.0909,
+      "evidence_faithfulness_n": 33,
+      "answer_completeness_mean": 3.8485,
+      "answer_completeness_n": 33,
+      "task_relevance_clarity_mean": 4.2727,
+      "task_relevance_clarity_n": 33
+    }
+  ],
+  "paired_bootstrap": {
+    "E7_minus_E0": {
+      "paired_n": 29,
+      "mean_delta": -16.681,
+      "ci95": [
+        -32.6724,
+        -1.4655
+      ]
+    },
+    "E7_minus_E1": {
+      "paired_n": 26,
+      "mean_delta": -12.1154,
+      "ci95": [
+        -28.7993,
+        3.607
+      ]
+    },
+    "E7_minus_E2": {
+      "paired_n": 22,
+      "mean_delta": -4.1477,
+      "ci95": [
+        -23.4091,
+        14.7741
+      ]
+    },
+    "E7_minus_E3": {
+      "paired_n": 27,
+      "mean_delta": -8.7037,
+      "ci95": [
+        -25.2778,
+        7.963
+      ]
+    },
+    "E7_minus_E4": {
+      "paired_n": 27,
+      "mean_delta": 4.4444,
+      "ci95": [
+        -11.713,
+        21.25
+      ]
+    },
+    "E7_minus_E5": {
+      "paired_n": 32,
+      "mean_delta": -19.1797,
+      "ci95": [
+        -31.9531,
+        -7.9688
+      ]
+    },
+    "E7_minus_E6": {
+      "paired_n": 28,
+      "mean_delta": -4.4196,
+      "ci95": [
+        -17.5,
+        9.4196
+      ]
+    }
+  },
+  "bootstrap_iterations": 10000,
+  "seed": 42
+}
